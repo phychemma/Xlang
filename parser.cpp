@@ -1,6 +1,6 @@
-#include "parser.h"
-#include "lexer.h"
-#include "ast.h"
+#include "parser.hpp"
+#include "lexer.hpp"
+#include "ast.hpp"
 #include <cstdlib>
 
 Stmt* Parser::parseStmt(){
@@ -34,7 +34,12 @@ Expr* Parser::parseExpr(){
 	if(peek().type == TokenType::PLUS){
 		advance();
 		Expr* right = parseExpr();
-		return new BinaryExpr(left,right);
+		return new BinaryExpr(left,right, TokenType::PLUS);
+	}
+	else if(peek().type == TokenType::MINUS){
+		advance();
+		Expr* right = parseExpr();
+		return new BinaryExpr(left, right, TokenType::MINUS);
 	}
 	return left;
 }

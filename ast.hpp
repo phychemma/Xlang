@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "lexer.hpp"
 
 struct Expr{
 	virtual ~Expr() = default;
@@ -18,7 +19,8 @@ struct VarExpr : Expr{
 struct BinaryExpr : Expr{
 	Expr *left;
 	Expr *right;
-	BinaryExpr(Expr *l, Expr *r): left(l), right(r){} 
+	TokenType op;
+	BinaryExpr(Expr *l, Expr *r, TokenType o): left(l), right(r), op(o){} 
 };
 
 struct Stmt{

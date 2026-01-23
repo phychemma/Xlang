@@ -1,15 +1,24 @@
-#include "lexer.h"
-#include "parser.h"
-#include "interpreter.h"
+#include "lexer.hpp"
+#include "parser.hpp"
+#include "interpreter.hpp"
+#include "file.hpp"
 #include <iostream>
 
 
-int main(){
-	std::string program = "let a = 5\n"
-	"let b = 6\n"
-	"print a+b+6\n";
+int main(int argc, char* argv[]){
+	if(argc < 2){
+		std::cerr<<"./xlang <filename>"<<std::endl;
+		return 1;
+	}
+	std::string code;
+	try{
+		code = readFile(argv[1]);
+	}catch(const std::exception& err){
+		std::cerr<<err.what()<<std::endl;
+		return 1;
+	}
 
-	Lexer lexer(program);
+	Lexer lexer(code);
 	std::vector<Token> token = lexer.tokenize();
 	Parser parser(token);
 

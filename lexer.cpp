@@ -1,4 +1,4 @@
-#include "lexer.h"
+#include "lexer.hpp"
 #include <cctype>
 
 	std::vector<Token> Lexer::tokenize(){
@@ -34,6 +34,8 @@
 				T.push_back({TokenType::PLUS, "+"});
 				advance();
 				continue;
+			}if(x == '-'){
+				T.push_back({TokenType::MINUS, "-"}); advance(); continue;
 			}
 			if(x == '='){
 				T.push_back({TokenType::EQUAL, "="});

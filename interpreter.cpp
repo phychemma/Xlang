@@ -1,4 +1,4 @@
-#include "interpreter.h"
+#include "interpreter.hpp"
 #include <iostream>
 
 int Interpreter::eval(Expr* e){
@@ -9,7 +9,12 @@ int Interpreter::eval(Expr* e){
 		return vars[v->name];
 	}
 	if(auto v= dynamic_cast<BinaryExpr*>(e)){
-		return eval(v->left) + eval(v->right);
+		int left =eval(v->left);
+		int right = eval(v->right);
+		switch(v->op){
+			case(TokenType::PLUS): return  left + right;
+			case(TokenType::MINUS): return left - right;
+		}
 	}
 	return 0;
 }

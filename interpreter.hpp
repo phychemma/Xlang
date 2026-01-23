@@ -1,6 +1,6 @@
 #pragma once
 #include <unordered_map>
-#include "ast.h"
+#include "ast.hpp"
 
 class Interpreter{
 	std::unordered_map<std::string, int> vars;
